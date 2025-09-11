@@ -1,13 +1,92 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>RHappDGI</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-</head>
-<body>
-  <app-root></app-root>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>RHappDGI</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+    <!-- Tailwind via CDN (pour prototypage) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      /* petites customisations */
+      .glass {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(6px);
+      }
+      /* card floating style similar to image */
+      .floating-card {
+        width: 220px;
+        padding: 0.75rem;
+        border-radius: 0.75rem;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      }
+    </style>
+  </head>
+  <body class="m-0 h-full w-full min-h-screen font-sans bg-slate-50">
+    <app-root></app-root>
+    <script>
+      // Main chart (bar + line overlay)
+      const ctx = document.getElementById('mainChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Sales',
+              data: [1200, 1500, 1800, 1400, 2000, 2200, 2100, 2300, 2500, 2400, 2600],
+              backgroundColor: 'rgba(59,130,246,0.7)',
+              borderRadius: 6,
+              barPercentage: 0.6,
+            },
+            {
+              type: 'line',
+              label: 'Views',
+              data: [800, 900, 1000, 950, 1100, 1300, 1200, 1400, 1500, 1600, 1700],
+              borderColor: 'rgba(99,102,241,0.9)',
+              tension: 0.35,
+              fill: false,
+              pointRadius: 3,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false } },
+            y: { grid: { color: 'rgba(15,23,42,0.05)' } },
+          },
+        },
+      });
+
+      // mini charts
+      function initMini(id, data, color) {
+        const c = document.getElementById(id).getContext('2d');
+        new Chart(c, {
+          type: 'bar',
+          data: {
+            labels: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+            datasets: [{ data, backgroundColor: color, barPercentage: 0.6, borderRadius: 4 }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { display: false }, y: { display: false } },
+          },
+        });
+      }
+      initMini('miniChart1', [10, 14, 12, 16, 18, 20, 22], 'rgba(34,197,94,0.9)');
+      initMini('miniChart2', [6, 9, 8, 10, 12, 9, 11], 'rgba(59,130,246,0.9)');
+    </script>
+  </body>
 </html>

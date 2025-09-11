@@ -1,1 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../public/vignette1.jpg') top/cover no-repeat;
+
+  filter: blur(3px);
+  transform: scale(1.1); /* évite les bords nets après le flou */
+  z-index: -1; /* reste derrière le contenu */
+}
+html,
+body {
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
